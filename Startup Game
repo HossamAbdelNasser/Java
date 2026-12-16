@@ -1,0 +1,39 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+      boolean[] array = new boolean[7];
+      int[] location = {2,3,4};
+      array[2] = array[3] = array[4] = true;
+      int numOfHits = 0;
+      int guesses = 0;
+
+      while (numOfHits < 3) {
+
+      try {  
+      System.out.print("Enter a guess (From 0 — 6): ");
+      Scanner scanner = new Scanner(System.in);
+      int num = scanner.nextInt();
+      if (array[num]) {
+        System.out.println("Hit");
+        array[num] = false;
+        numOfHits++;
+        guesses++;
+      } else {
+        System.out.println("Miss");
+        guesses++;
+      }
+
+      if (numOfHits == 3)
+      {
+          System.out.println("kill!");
+          System.out.println("You took " + guesses + " guesses");
+      }}
+      catch (Exception e) {
+        System.out.println("Invalid. Only a number between 0 and 6. " + e.getMessage());
+      }
+      
+    }
+    }
+}
